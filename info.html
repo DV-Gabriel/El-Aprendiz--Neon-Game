@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Aprendiz · Ping-Pong Neón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07071a; --panel: #0d0d2b; --text: #e6e8ff; --muted: #9aa0d8;
+    --cyan: #00f0ff; --magenta: #ff2bd6; --lime: #39ff14; --yellow: #fff200;
+    --orange: #ff6a00; --purple: #b026ff; --ice: #7fdcff; --red: #ff2a2a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
+  h1, h2, h3 { font-family: 'Orbitron', 'Arial Black', sans-serif; line-height: 1.15; margin: 0 0 .6em; }
+  a { color: var(--cyan); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--cyan); text-shadow: 0 0 14px rgba(0,240,255,.55); }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(7,7,26,.92); border-bottom: 1px solid rgba(0,240,255,.25); }
+  nav .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding-top: 12px; padding-bottom: 12px; }
+  nav strong { font-family: 'Orbitron', sans-serif; color: var(--cyan); margin-right: auto; }
+  nav a { text-decoration: none; font-size: .95rem; color: var(--text); }
+  nav a:hover { color: var(--magenta); }
+
+  .hero { text-align: center; padding: 96px 0 80px; }
+  .hero h1 { font-size: clamp(2.2rem, 8vw, 4.6rem); color: var(--cyan); text-shadow: 0 0 22px rgba(0,240,255,.7); }
+  .hero p.tag { color: var(--magenta); font-size: 1.25rem; text-shadow: 0 0 12px rgba(255,43,214,.6); margin: 0 0 28px; }
+  .court { position: relative; height: 90px; max-width: 520px; margin: 0 auto 36px; }
+  .court i { position: absolute; top: 15px; width: 12px; height: 60px; border-radius: 6px; }
+  .court .l { left: 0; background: var(--cyan); box-shadow: 0 0 16px var(--cyan); }
+  .court .r { right: 0; background: var(--magenta); box-shadow: 0 0 16px var(--magenta); }
+  .court b { position: absolute; top: 36px; left: 30px; width: 18px; height: 18px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 16px var(--yellow); animation: pong 1.6s ease-in-out infinite alternate; }
+  @keyframes pong { to { left: calc(100% - 48px); top: 20px; } }
+  @media (prefers-reduced-motion: reduce) { .court b { animation: none; left: 50%; } }
+  .btn { display: inline-block; padding: 14px 30px; border: 2px solid var(--lime); color: var(--lime); border-radius: 10px; font-family: 'Orbitron', sans-serif; font-weight: 800; text-decoration: none; box-shadow: 0 0 14px rgba(57,255,20,.45); }
+  .btn:hover { background: rgba(57,255,20,.15); }
+
+  .alt { background: var(--panel); }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--bg); border: 2px solid var(--c, var(--cyan)); border-radius: 14px; padding: 24px; }
+  .alt .card { background: var(--bg); }
+  .card h3 { color: var(--c, var(--cyan)); font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); }
+  .keys { font-size: 1.6rem; font-weight: 700; color: var(--text); margin: 0 0 6px !important; }
+  .story p { font-size: 1.1rem; max-width: 760px; }
+  .story em { color: var(--yellow); font-style: normal; font-weight: 700; }
+
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(0,240,255,.2); }
+  th { color: var(--cyan); font-family: 'Orbitron', sans-serif; font-size: .8rem; }
+  td.n { font-weight: 700; color: var(--c); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; list-style: none; }
+  .chips li { border: 2px solid var(--c, var(--cyan)); color: var(--c, var(--cyan)); border-radius: 999px; padding: 8px 18px; font-weight: 700; }
+
+  footer { text-align: center; padding: 40px 24px; color: var(--muted); border-top: 1px solid rgba(0,240,255,.25); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <strong>EL APRENDIZ</strong>
+    <a href="#trama">Trama</a>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#controles">Controles</a>
+    <a href="#niveles">Niveles</a>
+    <a href="#tecnologias">Tecnologías</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="court" aria-hidden="true"><i class="l"></i><b></b><i class="r"></i></div>
+    <h1>EL APRENDIZ</h1>
+    <p class="tag">Ping-Pong Neón · Torneo Mundial</p>
+    <p>Sin talento, sin poderes… solo esfuerzo.</p>
+    <a class="btn" href="index.html">▶ JUGAR AHORA</a>
+  </div>
+</header>
+
+<section id="trama" class="alt story">
+  <div class="wrap">
+    <h2>La trama</h2>
+    <p>Naciste sin talento para el ping-pong. Los demás jugadores nacieron con poderes naturales: raquetas gigantes, remates imparables, golpes que congelan.</p>
+    <p>Tú no puedes invocar ningún poder. Lo único que tienes es lo que ellos no valoran: <em>esfuerzo</em>. Cada victoria te entrena y te hace un poco más veloz. Nada más.</p>
+    <p>¿Podrá un aprendiz sin talento ganar el Torneo Mundial Neón?</p>
+  </div>
+</section>
+
+<section id="objetivo">
+  <div class="wrap">
+    <h2>Objetivo</h2>
+    <div class="grid">
+      <div class="card" style="--c: var(--lime)"><h3>Gana cada partido</h3><p>Llega primero a la cantidad de puntos del nivel: de 5 a 7 según el rival.</p></div>
+      <div class="card" style="--c: var(--magenta)"><h3>Supera 5 niveles</h3><p>Cada rival es más rápido y tiene más poderes que el anterior.</p></div>
+      <div class="card" style="--c: var(--yellow)"><h3>Sé el campeón</h3><p>Vence al Campeón Nova en la gran final y demuestra que el esfuerzo gana.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="controles" class="alt">
+  <div class="wrap">
+    <h2>Controles</h2>
+    <div class="grid">
+      <div class="card"><h3>MOVER</h3><p class="keys">↑ ↓ &nbsp;o&nbsp; W S</p><p>Sube y baja tu raqueta.</p></div>
+      <div class="card" style="--c: var(--magenta)"><h3>PAUSAR</h3><p class="keys">P &nbsp;o&nbsp; ESC</p><p>También hay un botón ⏸ en pantalla.</p></div>
+      <div class="card" style="--c: var(--lime)"><h3>CONTINUAR</h3><p class="keys">ENTER / ESPACIO</p><p>Avanza en las pantallas de historia y resultados.</p></div>
+    </div>
+    <p style="margin-top:24px;color:var(--muted)">Consejo: el ángulo de tu golpe depende de en qué parte de la raqueta pega la pelota. Apunta a las esquinas.</p>
+  </div>
+</section>
+
+<section id="niveles">
+  <div class="wrap">
+    <h2>Niveles y rivales</h2>
+    <p style="color:var(--muted)">Tu única mejora entre niveles es la velocidad de movimiento. Los rivales nacieron con poderes.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Nivel</th><th>Rival</th><th>Poderes</th><th>Tu velocidad</th><th>Puntos</th></tr></thead>
+        <tbody>
+          <tr style="--c: var(--lime)"><td class="n">1</td><td class="n">Tito Torpe</td><td>Raqueta algo grande</td><td>380</td><td>5</td></tr>
+          <tr style="--c: var(--orange)"><td class="n">2</td><td class="n">Lola Rayo</td><td>Raqueta grande, remate fuerte</td><td>420</td><td>5</td></tr>
+          <tr style="--c: var(--ice)"><td class="n">3</td><td class="n">Hugo Hielo</td><td>Raqueta grande, remate que te ralentiza</td><td>460</td><td>6</td></tr>
+          <tr style="--c: var(--purple)"><td class="n">4</td><td class="n">Gemelas Eco</td><td>Dos raquetas, remate fuerte</td><td>500</td><td>6</td></tr>
+          <tr style="--c: var(--red)"><td class="n">5</td><td class="n">Campeón Nova</td><td>Raqueta gigante, remates frecuentes y congelantes</td><td>540</td><td>7</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="tecnologias" class="alt">
+  <div class="wrap">
+    <h2>Tecnologías</h2>
+    <ul class="chips">
+      <li style="--c: var(--cyan)">Phaser 3</li>
+      <li style="--c: var(--yellow)">JavaScript</li>
+      <li style="--c: var(--magenta)">HTML5 + CSS3</li>
+      <li style="--c: var(--lime)">Arcade Physics</li>
+      <li style="--c: var(--orange)">Git + GitHub</li>
+      <li style="--c: var(--purple)">GitHub Pages</li>
+    </ul>
+    <p style="margin-top:24px;color:var(--muted)">El juego no usa imágenes externas: las raquetas y la pelota se generan por código, y el progreso del torneo se guarda en el navegador.</p>
+  </div>
+</section>
+
+<footer>
+  <p><a href="index.html">▶ Jugar</a> · Proyecto de la asignatura ISWD823</p>
+  <p>Creado por [Tus Nombres y Apellidos] · <a href="[link-a-tu-repositorio]">Código en GitHub</a></p>
+</footer>
+
+</body>
+</html>
